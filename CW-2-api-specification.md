@@ -14,14 +14,14 @@ Source Jira Story: CW-2
 HTTP Method: GET
 Endpoint Path: /api/appointments/{id}/status
 Path Parameters: id
-Request Parameters: None
+Request Parameters: Not Specified - Pending Clarification
 Response Structure: id, status, doctor, room
 Error Response Structure: code, message
-HTTP Status Codes: 200, 404 APPOINTMENT_NOT_FOUND
+HTTP Status Codes: 404 APPOINTMENT_NOT_FOUND
 Security and Authorization Requirements: Patients access only their own appointments, appointment ownership validated
 Business Rules: Confirmed appointments display doctor and room
 Missing Technical Information: Parameter data types, authentication mechanism, additional error formats
-Clarification Questions: What authentication method should be used? What are the data types for each response field?
+Clarification Questions: What authentication method should be used? What are the data types for each response field? What additional error codes should be supported?
 Engineering Manager Approval Status: Pending
 ---
 
@@ -35,7 +35,7 @@ Confirmed requirements covered; missing technical details identified; draft stat
 
 ## Missing Information / Clarification Questions
 
-Parameter data types, authentication mechanism, additional error formats
+Parameter data types, authentication mechanism, additional status codes
 
 ---
 
