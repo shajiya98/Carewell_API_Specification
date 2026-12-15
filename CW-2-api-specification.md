@@ -7,65 +7,54 @@
 
 ## API Specification
 
-# CareWell Health: Appointment Status API Specification
-
-**Source Jira Story:** CW-2  
-**Specification Status:** Draft  
-**Engineering Manager Approval:** Pending
-
-## API Overview
-Allows patients to retrieve their own appointment status.
-
-## Endpoint
-**Method:** GET  
-**Path:** /api/appointments/{id}/status
-
-## Path Parameters
-- id: Appointment identifier
-- Data type: Pending clarification
-
-## Response Fields
-- id: Appointment identifier
-- status: Appointment status
-- doctor: Assigned doctor, displayed for confirmed appointments
-- room: Assigned room, displayed for confirmed appointments
-
-## Error Response
-Fields:
-- code
-- message
-
-Known error:
-- HTTP 404: APPOINTMENT_NOT_FOUND
-
-## Security Requirements
-- Patients can access only their own appointments.
-- Appointment ownership must be validated on the server side.
-- Unauthorized access must not disclose another patient's appointment information.
-
-## Missing Technical Information
-- Authentication mechanism
-- Parameter and response-field data types
-- Complete response schema
-- Additional HTTP status codes and error formats
-
-## Review
-**Reviewer:** Engineering Manager  
-**Approval Status:** Pending Engineering Manager Approval
-
-This specification is a draft based on confirmed CareWell requirements. Missing technical details require clarification before final approval.
+---
+API Name: Appointment Status Retrieval
+API Purpose: Allow patients to retrieve their appointment status
+Source Jira Story: CW-2
+HTTP Method: GET
+Endpoint Path: /api/appointments/{id}/status
+Path Parameters:
+  - id: The unique identifier of the appointment to retrieve
+Request Parameters: None
+Response Structure:
+  - id: Unique identifier of the appointment
+  - status: Current status of the appointment (e.g., confirmed, cancelled, pending)
+  - doctor: Name of the assigned doctor (only for confirmed appointments)
+  - room: Assigned room (only for confirmed appointments)
+Error Response Structure:
+  - code: Error code
+  - message: Error message
+HTTP Status Codes:
+  - 200: Success
+  - 404: APPOINTMENT_NOT_FOUND
+Security and Authorization Requirements:
+  - Patients can access only their own appointment information
+  - Appointment ownership must be validated on the server side
+Business Rules:
+  - Confirmed appointments display the assigned doctor and room
+  - Appointment information belonging to another patient must not be disclosed
+Missing Technical Information:
+  - Data types for response fields
+  - Authentication mechanism
+  - Additional error formats
+Clarification Questions:
+  - What authentication method should be used?
+  - What are the data types for each response field?
+  - Are there any additional error codes or formats to be implemented?
+Engineering Manager Approval Status: Pending
+---
 
 ---
 
 ## Validation Results
 
-Confirmed: GET endpoint, response fields, error format and ownership check. Missing technical details flagged.
+Validation Results: Confirmed requirements covered; missing technical details identified; draft status maintained
 
 ---
 
 ## Missing Information / Clarification Questions
 
-Authentication mechanism, parameter data types, full response schema and additional error codes are not specified.
+Missing Technical Information: Data types for response fields, authentication mechanism, additional error formats
 
 ---
 
